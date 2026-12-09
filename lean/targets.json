@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-003324-BA19-AbdesselamProblem3PGGPositiveExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do the padded general Ginibre (PGG) inequalities in Theorem 2.3 continue to hold at every positive real exponent? Specifically, does\n\n$$\n\\sum_{\\alpha+\\beta=\\mathbf{1}_m}\n\\mathbf{1}_{\\{\\rho(\\alpha V)=0\\}}\\,\\varepsilon^\\beta\\,\nP(u+\\alpha V)^{-\\eta}\\,P(u+\\beta V)^{-\\eta}\\ \\geq\\ 0\n$$\n\nhold for every $\\eta>0$ and every choice of data satisfying the assumptions below?",
+          "title": "Abdesselam’s Problem 3 on the Padded General Ginibre Inequalities at Arbitrary Positive Exponents",
+          "value": "The question tests whether the determinant and parity hypotheses alone guarantee all padded general Ginibre inequalities across the full positive range of exponents."
+        },
+        "zh": {
+          "statement": "定理 2.3 的带填充广义 Ginibre（PGG）不等式能否推广到任意正实指数？具体地说，对下述每组满足假设的数据，是否都有\n\n$$\n\\sum_{\\alpha+\\beta=\\mathbf{1}_m}\n\\mathbf{1}_{\\{\\rho(\\alpha V)=0\\}}\\,\\varepsilon^\\beta\\,\nP(u+\\alpha V)^{-\\eta}\\,P(u+\\beta V)^{-\\eta}\\ \\geq\\ 0\n$$\n\n对每个 $\\eta>0$ 成立？",
+          "title": "Abdesselam 问题 3：任意正指数下的带填充广义 Ginibre 不等式",
+          "value": "本题检验行列式与奇偶校验条件是否足以使任意正实指数下的整族带填充广义 Ginibre 不等式成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abdelmalek Abdesselam"
+        ],
+        "locator": "§4, Problem 3, first question (printed p. 14). The matrix hypotheses and PGG sum are in §2, Theorem 2.3 (pp. 9–10).",
+        "path": "README.md",
+        "prior_credit": "Abdelmalek Abdesselam posed the first question of Problem 3 in arXiv:2207.07603v2. The TrureTuring contributors gave a written counterexample in the dossier’s Route and a complete formal disproof in PaddedGinibreNonHalfIntegerRefutation.result at revision dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+        "revision": "c6d4592a6fe70430d3a36510aa77991a167896be",
+        "sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113"
+      },
+      "state": "preparing",
+      "target_digest": "f47f028a3bf473a8133a51c76c3b5933f3c25f15e30101d220739897d1f6f509"
+    }
+  }
 }
