@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do the padded general Ginibre (PGG) inequalities in Theorem 2.3 continue to hold at every positive real exponent?",
+      "id": "exponent",
+      "lean_fragment": "∀ η : ℝ, 0 < η →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ be the number of matrices and $q$ a positive integer. Let $A_1,\\ldots,A_n$ be real symmetric positive semidefinite $q\\times q$ matrices whose sum is positive definite. Define $P(x)=\\det(\\sum_{j=1}^n x_j A_j)$.",
+      "id": "determinant",
+      "lean_fragment": "0 < q → (∀ j, (A j).PosSemidef) → (∑ j, A j).PosDef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $L\\geq 0$ be an integer and $\\rho:\\mathbb{Z}^n\\to(\\mathbb{Z}/2\\mathbb{Z})^L$ an additive homomorphism. A natural multi-index $a$ is even when $\\rho(a)=0$.",
+      "id": "parity",
+      "lean_fragment": "ρ (fun j => (a j : ℤ)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose an integer $m\\geq 0$, a matrix $V\\in\\mathbb{N}^{m\\times n}$, signs $\\varepsilon_i\\in\\{-1,1\\}$ for $1\\leq i\\leq m$, and a padding vector $u\\in\\mathbb{N}_{>0}^n$. Require $\\rho(\\mathbf{1}_m V)=0$ and $\\rho(u)=0$, where $\\mathbf{1}_m$ is the all-ones row vector.",
+      "id": "padding-and-signs",
+      "lean_fragment": "AbdesselamPGG.evenIndex ρ (Matrix.vecMul (fun _ => 1) V) → (∀ i, ε i = 1 ∨ ε i = -1) →\n      (∀ j, 0 < u j) → AbdesselamPGG.evenIndex ρ u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\alpha+\\beta=\\mathbf{1}_m}\n\\mathbf{1}_{\\{\\rho(\\alpha V)=0\\}}\\,\\varepsilon^\\beta\\,\nP(u+\\alpha V)^{-\\eta}\\,P(u+\\beta V)^{-\\eta}\\ \\geq\\ 0",
+      "id": "inequality",
+      "lean_fragment": "0 ≤ AbdesselamPGG.pggSum A ρ V ε u η",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6d4592a6fe70430d3a36510aa77991a167896be",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition keeps the determinant, parity, signs and padding of Theorem 2.3. The cited counterexample gives a negative four-row sum at exponent 1/4.",
+      "credit": "Abdelmalek Abdesselam posed the question in 2022. TrureTuring contributors gave the counterexample and formalized the refutation in PaddedGinibreNonHalfIntegerRefutation.result at dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+      "motivation": "Theorem 2.3 establishes the padded general Ginibre inequalities for positive half-integer inverse powers. The first question in Problem 3 asks whether this extends to every positive real exponent.",
+      "statement": "Do the padded general Ginibre (PGG) inequalities in Theorem 2.3 continue to hold at every positive real exponent? Specifically, does\n\n$$\n\\sum_{\\alpha+\\beta=\\mathbf{1}_m}\n\\mathbf{1}_{\\{\\rho(\\alpha V)=0\\}}\\,\\varepsilon^\\beta\\,\nP(u+\\alpha V)^{-\\eta}\\,P(u+\\beta V)^{-\\eta}\\ \\geq\\ 0\n$$\n\nhold for every $\\eta>0$ and every choice of data satisfying the assumptions below?",
+      "title": "Abdesselam’s Problem 3 on the Padded General Ginibre Inequalities at Arbitrary Positive Exponents"
+    },
+    "zh": {
+      "contribution": "冻结目标保留定理 2.3 的行列式、奇偶校验、符号和填充条件。所引反例在指数为 1/4 时给出一个严格为负的四行求和。",
+      "credit": "Abdelmalek Abdesselam 于 2022 年提出本问。TrureTuring 贡献者给出反例及形式化否证，固定在提交 dd06a8dfa44d985b88bc969d27ca6029e9092e9c 的 PaddedGinibreNonHalfIntegerRefutation.result。",
+      "motivation": "定理 2.3 证明了正半整数指数下的带填充广义 Ginibre 不等式。问题 3 第一问询问能否推广到任意正实指数。",
+      "statement": "定理 2.3 的带填充广义 Ginibre（PGG）不等式能否推广到任意正实指数？具体地说，对下述每组满足假设的数据，是否都有\n\n$$\n\\sum_{\\alpha+\\beta=\\mathbf{1}_m}\n\\mathbf{1}_{\\{\\rho(\\alpha V)=0\\}}\\,\\varepsilon^\\beta\\,\nP(u+\\alpha V)^{-\\eta}\\,P(u+\\beta V)^{-\\eta}\\ \\geq\\ 0\n$$\n\n对每个 $\\eta>0$ 成立？",
+      "title": "Abdesselam 问题 3：任意正指数下的带填充广义 Ginibre 不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-003324-BA19-AbdesselamProblem3PGGPositiveExponents",
+  "review_scope": {
+    "boundary_cases": "L = 0 permits trivial parity, m = 0 has one empty pair, and n = 0 is excluded by the positive-definite sum when q > 0.",
+    "correspondence": {
+      "conclusion": "Universal nonnegativity of the stated PGG sum at every positive real exponent.",
+      "correspondence": "Fin indices supply the finite dimensions. The binary index enumerates precisely the pairs of natural vectors summing to 1_m. The indicator checks αV and the sign exponent is β.",
+      "definitions": "The original determinant, parity homomorphism, even index, row products, signs and padded inverse powers appear in the Lean definitions.",
+      "hypotheses": "Positive matrix order, real symmetric positive semidefinite matrices with positive definite sum, even row sum, signs ±1 and coordinatewise positive even natural padding.",
+      "reviewer": "site-review-ulsDumoDTLbpvzIlkJWlnDy8qaqThbsw4-Q1wobhQBo",
+      "scope": "This is the first question of Problem 3. The same problem’s distribution characterization concerns the bilinear positivity of Lemma 3.1. Problem 2 concerns actual XY spin correlations.",
+      "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4, Problem 3, first question (p. 14). See https://arxiv.org/html/2207.07603v2#S4.p4.1 and printed pp. 5–6, 9–10."
+    },
+    "dependencies": "Abdesselam’s parity convention and Theorem 2.3. Mathlib determinant and matrix positivity, Matrix.vecMul and real powers. The upstream claim is definitionally equal to the frozen Lean target.",
+    "domains": "Finite real matrices, arbitrary parity homomorphisms of the given form, natural row and padding data, integer signs and positive real η.",
+    "nonvacuity": "The fixed three-matrix, four-row example meets every premise and gives a negative sum at η = 1/4.",
+    "preparer": "site-publication-c6d4592a6fe70430d3a36510aa77991a167896be",
+    "reviewer": "site-review-ulsDumoDTLbpvzIlkJWlnDy8qaqThbsw4-Q1wobhQBo",
+    "source_sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113",
+    "target_digest": "f47f028a3bf473a8133a51c76c3b5933f3c25f15e30101d220739897d1f6f509"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abdelmalek Abdesselam"
+    ],
+    "locator": "§4, Problem 3, first question (printed p. 14). The matrix hypotheses and PGG sum are in §2, Theorem 2.3 (pp. 9–10).",
+    "path": "README.md",
+    "prior_credit": "Abdelmalek Abdesselam posed the first question of Problem 3 in arXiv:2207.07603v2. The TrureTuring contributors gave a written counterexample in the dossier’s Route and a complete formal disproof in PaddedGinibreNonHalfIntegerRefutation.result at revision dd06a8dfa44d985b88bc969d27ca6029e9092e9c.",
+    "revision": "c6d4592a6fe70430d3a36510aa77991a167896be",
+    "sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113"
+  },
+  "source_digest": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113",
+  "sources": {
+    "README.md": {
+      "sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.LinearAlgebra.Matrix.PosDef\n\nopen Matrix Finset\n\n/-- The determinantal polynomial in the setting of Theorem 2.3, arXiv:2207.07603v2, p. 9. -/\nnoncomputable def AbdesselamPGG.P {n q : ℕ} (A : Fin n → Matrix (Fin q) (Fin q) ℝ)\n    (x : Fin n → ℝ) : ℝ := (∑ j, x j • A j).det\n\n/-- A natural multi-index is even when its integer cast lies in the kernel of the parity\nhomomorphism (arXiv:2207.07603v2, p. 5). -/\ndef AbdesselamPGG.evenIndex {n L : ℕ} (ρ : (Fin n → ℤ) →+ (Fin L → ZMod 2))\n    (a : Fin n → ℕ) : Prop := ρ (fun j => (a j : ℤ)) = 0\n\n/-- The PGG sum of Theorem 2.3 with exponent `η`. The binary vector `α` indexes each pair\n`α + β = 1` exactly once, with `β_i = 1 - α_i`. -/\nnoncomputable def AbdesselamPGG.pggSum {n q L m : ℕ}\n    (A : Fin n → Matrix (Fin q) (Fin q) ℝ)\n    (ρ : (Fin n → ℤ) →+ (Fin L → ZMod 2)) (V : Fin m → Fin n → ℕ)\n    (ε : Fin m → ℤ) (u : Fin n → ℕ) (η : ℝ) : ℝ := by\n  classical\n  exact ∑ α : Fin m → Fin 2,\n    (if AbdesselamPGG.evenIndex ρ (Matrix.vecMul (fun i => (α i).val) V) then 1 else 0 : ℝ) *\n    (∏ i, (ε i : ℝ) ^ (1 - (α i).val)) *\n    (AbdesselamPGG.P A (fun j => ((u j + Matrix.vecMul (fun i => (α i).val) V j : ℕ) : ℝ))) ^ (-η) *\n    (AbdesselamPGG.P A (fun j => ((u j + Matrix.vecMul (fun i => 1 - (α i).val) V j : ℕ) : ℝ))) ^ (-η)\n\n/-- Problem 3 asks whether all the PGG inequalities of Theorem 2.3 remain valid for every\npositive real exponent, with the same matrix, parity, sign and padding hypotheses. -/\ndef wishpool_target_prop : Prop :=\n  ∀ η : ℝ, 0 < η → ∀ (n q L : ℕ) (A : Fin n → Matrix (Fin q) (Fin q) ℝ)\n    (ρ : (Fin n → ℤ) →+ (Fin L → ZMod 2)),\n    0 < q → (∀ j, (A j).PosSemidef) → (∑ j, A j).PosDef →\n    ∀ (m : ℕ) (V : Fin m → Fin n → ℕ) (ε : Fin m → ℤ) (u : Fin n → ℕ),\n      AbdesselamPGG.evenIndex ρ (Matrix.vecMul (fun _ => 1) V) → (∀ i, ε i = 1 ∨ ε i = -1) →\n      (∀ j, 0 < u j) → AbdesselamPGG.evenIndex ρ u → 0 ≤ AbdesselamPGG.pggSum A ρ V ε u η\n",
+    "state": "preparing",
+    "target_digest": "f47f028a3bf473a8133a51c76c3b5933f3c25f15e30101d220739897d1f6f509"
+  },
+  "target_id": "proposition"
+}
