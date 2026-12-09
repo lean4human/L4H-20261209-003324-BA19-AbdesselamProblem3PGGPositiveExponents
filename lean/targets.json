@@ -24,6 +24,30 @@
           "value": "本题检验行列式与奇偶校验条件是否足以使任意正实指数下的整族带填充广义 Ginibre 不等式成立。"
         }
       },
+      "review": {
+        "boundary_cases": "L = 0 permits trivial parity, m = 0 has one empty pair, and n = 0 is excluded by the positive-definite sum when q > 0.",
+        "correspondence": {
+          "conclusion": "Universal nonnegativity of the stated PGG sum at every positive real exponent.",
+          "correspondence": "Fin indices supply the finite dimensions. The binary index enumerates precisely the pairs of natural vectors summing to 1_m. The indicator checks αV and the sign exponent is β.",
+          "definitions": "The original determinant, parity homomorphism, even index, row products, signs and padded inverse powers appear in the Lean definitions.",
+          "hypotheses": "Positive matrix order, real symmetric positive semidefinite matrices with positive definite sum, even row sum, signs ±1 and coordinatewise positive even natural padding.",
+          "reviewer": "site-review-ulsDumoDTLbpvzIlkJWlnDy8qaqThbsw4-Q1wobhQBo",
+          "scope": "This is the first question of Problem 3. The same problem’s distribution characterization concerns the bilinear positivity of Lemma 3.1. Problem 2 concerns actual XY spin correlations.",
+          "source_statement": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4, Problem 3, first question (p. 14). See https://arxiv.org/html/2207.07603v2#S4.p4.1 and printed pp. 5–6, 9–10."
+        },
+        "dependencies": "Abdesselam’s parity convention and Theorem 2.3. Mathlib determinant and matrix positivity, Matrix.vecMul and real powers. The upstream claim is definitionally equal to the frozen Lean target.",
+        "domains": "Finite real matrices, arbitrary parity homomorphisms of the given form, natural row and padding data, integer signs and positive real η.",
+        "evidence": {
+          "audit_sha256": "03f48361beb2a22fbaa93aff9ff9ee9153103925034469cbfa81cb2f8c6f52c7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "41bca84384b8d47a48a55cb3e599c39dbedbca1a569815171cac88972b3373c9"
+        },
+        "nonvacuity": "The fixed three-matrix, four-row example meets every premise and gives a negative sum at η = 1/4.",
+        "preparer": "site-publication-c6d4592a6fe70430d3a36510aa77991a167896be",
+        "reviewer": "site-review-ulsDumoDTLbpvzIlkJWlnDy8qaqThbsw4-Q1wobhQBo",
+        "source_sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113",
+        "target_digest": "f47f028a3bf473a8133a51c76c3b5933f3c25f15e30101d220739897d1f6f509"
+      },
       "source": {
         "authors": [
           "Abdelmalek Abdesselam"
@@ -34,7 +58,7 @@
         "revision": "c6d4592a6fe70430d3a36510aa77991a167896be",
         "sha256": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f47f028a3bf473a8133a51c76c3b5933f3c25f15e30101d220739897d1f6f509"
     }
   }

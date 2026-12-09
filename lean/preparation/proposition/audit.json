@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "η = 0 and negative η are outside the question. The domain contains all original positive half-integers.",
+      "clause": "exponent",
+      "conclusion": "The universal proposition asserts nonnegativity of the PGG sum.",
+      "definitions": "The power of each positive determinant is raised to the real exponent −η.",
+      "dependencies": "Theorem 2.3 on printed pp. 9–10 and Problem 3 on printed p. 14.",
+      "hypotheses": "The positive half-integer exponent premise is generalized to strict positivity on ℝ.",
+      "nonvacuity": "The witness uses η = 1/4 with admissible matrices and padding.",
+      "quantifiers": "All real η strictly greater than zero, and all admissible data of Theorem 2.3.",
+      "scope_and_credit": "Abdelmalek Abdesselam, Non-Abelian correlation inequalities and stable determinantal polynomials, arXiv:2207.07603v2, §4, Problem 3, first question (p. 14).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual matrices may be singular. If n = 0, the positive-definite sum premise fails for q > 0.",
+      "clause": "determinant",
+      "conclusion": "For coordinatewise positive x the weighted sum is positive definite and its determinant is positive.",
+      "definitions": "P is the determinant of the finite sum of scalar multiples x_j A_j. For real matrices IsHermitian is symmetry.",
+      "dependencies": "Printed p. 9 and Mathlib Matrix.PosSemidef, PosDef and det.",
+      "hypotheses": "q > 0, every A_j is positive semidefinite, and their sum is positive definite.",
+      "nonvacuity": "Three positive semidefinite 2-by-2 matrices give P(x) = x₀x₁+x₀x₂+x₁x₂.",
+      "quantifiers": "n and q are natural dimensions. A is a family of q-by-q real matrices indexed by Fin n.",
+      "scope_and_credit": "Abdesselam’s determinantal setting for Theorem 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "L = 0 makes the parity codomain trivial.",
+      "clause": "parity",
+      "conclusion": "The sum includes the indicator that αV is even.",
+      "definitions": "A multi-index is even exactly when its pointwise integer cast belongs to the kernel.",
+      "dependencies": "The parity definition on printed p. 5 and Theorem 2.3.",
+      "hypotheses": "Evenness applies to u and 1_m V. Under both premises the parity checks on the complement agree.",
+      "nonvacuity": "The counterexample uses the zero homomorphism with L = 0.",
+      "quantifiers": "Every natural L and every additive homomorphism ℤⁿ → (ℤ/2ℤ)ᴸ.",
+      "scope_and_credit": "Theorem 2.3 uses the paper’s general parity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 0 gives a unique empty binary vector and an empty sign product equal to 1.",
+      "clause": "padding-and-signs",
+      "conclusion": "Both padded arguments u + αV and u + βV are coordinatewise positive.",
+      "definitions": "Matrix.vecMul implements the row-vector product. The powers of signs use natural exponents.",
+      "dependencies": "Printed pp. 5–6 and Theorem 2.3 on printed p. 10.",
+      "hypotheses": "The row sum 1_m V is even, each sign is +1 or −1, and u is positive coordinatewise and even.",
+      "nonvacuity": "m = 4, u = (1,1,1), all signs −1, and the rows (e₀,e₀,e₁,e₂) fit the frozen premises.",
+      "quantifiers": "All m ∈ ℕ, all natural m-by-n V, all integer sign vectors and all natural u under the listed premises.",
+      "scope_and_credit": "The sign, parity and padding premises are Abdesselam’s.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The components of each binary pair are 0 or 1, making natural subtraction exact.",
+      "clause": "inequality",
+      "conclusion": "The target is that the finite sum is at least zero. The fixed disproof instantiates the complete universal target.",
+      "definitions": "Enumerate α in Fin m → Fin 2 and use β_i = 1 − α_i. The summand has the parity indicator, ε^β and the two real determinant powers.",
+      "dependencies": "Theorem 2.3 and the independently compiled pinned result.",
+      "hypotheses": "The original assumptions make the determinants positive at both arguments. In particular the real powers are the intended inverse powers.",
+      "nonvacuity": "At η = 1/4 the 16 terms combine into five powers and their sum is strictly below −1/2500.",
+      "quantifiers": "Each pair of natural m-vectors α,β summing to 1_m occurs once.",
+      "scope_and_credit": "Abdesselam posed the question. TrureTuring contributors provided the counterexample and formal disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "41bca84384b8d47a48a55cb3e599c39dbedbca1a569815171cac88972b3373c9",
+  "repository": "lean4human/L4H-20261209-003324-BA19-AbdesselamProblem3PGGPositiveExponents",
+  "reviewer_operation": "site-review-ulsDumoDTLbpvzIlkJWlnDy8qaqThbsw4-Q1wobhQBo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Abdesselam’s first question in Problem 3 changes precisely the exponent premise of Theorem 2.3. The frozen manuscript and Lean target preserve all remaining domains, parity checks, sign factors, positivity hypotheses and the nonnegative sum. The exact binary reindexing preserves each summand. The independent build establishes definitional equality with the fixed TrureTuring claim and verifies the closed negation of the frozen target. The arXiv v1 and v2 texts pose the same first question.",
+  "source_digest": "3823b97ca7146d0f589f771ba197379372531054e1d14d5f113e741ecfd16113",
+  "target_id": "proposition"
+}
